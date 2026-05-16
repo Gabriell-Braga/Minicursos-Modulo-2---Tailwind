@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Módulo 3: Tailwind — Componentes e estados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 400: '#4ade80', 500: '#22c55e', 600: '#16a34a' },
+          },
+          fontFamily: {
+            sans: ['Urbanist', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body class="tw-slides bg-slate-950 font-sans antialiased">
+<header class="site-header fixed left-0 right-0 top-0 z-[1001] flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 bg-[#020617] px-5 py-2 font-sans" role="banner">
+  <input type="checkbox" id="site-nav-toggle" class="site-header__toggle">
+  <div class="site-header__bar">
+    <label for="site-nav-toggle" class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-brand-500">
+      <span class="visually-hidden">Abrir ou fechar menu de navegação</span>
+      <i class="fa-solid fa-bars site-header__burger-open" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark site-header__burger-close" aria-hidden="true"></i>
+    </label>
+  </div>
+  <nav class="site-header__panel" id="site-header-panel" aria-label="Navegação do curso Tailwind">
+    <div class="site-header__group flex flex-wrap items-center gap-2">
+      <span class="site-header__label mr-1 text-xs font-bold uppercase tracking-widest text-slate-500">Apresentações</span>
+          <a href="modulo-1-intro-setup.html" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200 " ><i class="fa-solid fa-wind" aria-hidden="true"></i> Módulo 1 · Intro & setup</a>
+          <a href="modulo-2-layout-responsivo.html" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200 " ><i class="fa-solid fa-wind" aria-hidden="true"></i> Módulo 2 · Layout</a>
+          <a href="modulo-3-componentes-estados.html" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200 pointer-events-none border-brand-500 bg-brand-500/10 text-brand-400" aria-current="page"><i class="fa-solid fa-wind" aria-hidden="true"></i> Módulo 3 · Componentes</a>
+    </div>
+    <div class="site-header__group flex flex-wrap items-center gap-2">
+      <span class="site-header__label mr-1 text-xs font-bold uppercase tracking-widest text-slate-500">Projeto · exemplos HTML</span>
+      <a href="exemplos/preview/apos-modulo-1.html" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Após Módulo 1</a>
+      <a href="exemplos/preview/apos-modulo-2.html" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Após Módulo 2</a>
+      <a href="exemplos/landing/index.html" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Landing completa</a>
+    </div>
+    <div class="site-header__group flex flex-wrap items-center gap-2">
+      <span class="site-header__label mr-1 text-xs font-bold uppercase tracking-widest text-slate-500">Links</span>
+      <a href="https://gabriell-braga.github.io/Minicursos-Modulo-1---HTML-CSS-JS/index.html#slide-1" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-brands fa-html5" aria-hidden="true"></i> Curso HTML</a>
+    </div>
+  </nav>
+  <label for="site-nav-toggle" class="site-header__backdrop"><span class="visually-hidden">Fechar menu</span></label>
+</header>
+<nav class="slide-controls fixed bottom-0 left-0 right-0 z-[1000] flex min-h-14 items-center justify-center gap-7 border-t border-slate-800 bg-gradient-to-t from-slate-950 via-slate-900 to-slate-950 px-6 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] md:bottom-auto md:top-12 md:border-b md:border-t-0 md:bg-gradient-to-b md:from-slate-950 md:via-slate-900 md:to-slate-950 md:pb-0 md:shadow-[0_8px_24px_rgba(0,0,0,0.35)]" aria-label="Navegação da apresentação">
+  <button type="button" id="prev-slide" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-lg text-brand-500 transition hover:border-brand-500 hover:bg-slate-700 hover:text-brand-400 disabled:cursor-not-allowed disabled:opacity-35" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <span id="slide-counter" class="min-w-[6rem] select-none text-center text-sm font-semibold tracking-widest text-slate-400" aria-live="polite"><span class="current text-brand-400">1</span> / <span id="slide-total">—</span></span>
+  <button type="button" id="next-slide" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-lg text-brand-500 transition hover:border-brand-500 hover:bg-slate-700 hover:text-brand-400 disabled:cursor-not-allowed disabled:opacity-35" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</nav>
+<div class="slides-deck">
+  <div class="slide-container is-active">
+    <div class="slide-fullbleed-bg flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4 text-center" style="background-image:linear-gradient(rgba(2,6,23,0.92),rgba(2,6,23,0.92)),url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1920&amp;q=80')">
+        <h1 class="text-5xl font-extrabold uppercase leading-tight text-white sm:text-6xl md:text-7xl">Componentes &amp; <span class="text-brand-500">estados</span></h1>
+        <p class="mt-8 max-w-2xl text-lg font-medium tracking-widest text-slate-400 sm:text-xl">SOMBRAS, HOVER, FORMULÁRIOS E CTA</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Módulo 3</h2>
+        <p class="max-w-xl text-xl text-slate-400">Dar cara de produto à landing</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Superfícies <span class="text-brand-500">elevação</span></h2><p class="mb-4 text-lg text-slate-400"><code class="font-mono text-sky-300">shadow-lg shadow-brand-500/10</code> sugere camadas sem exagerar.</p>
+        <div class="flex gap-4"><div class="h-24 flex-1 rounded-xl bg-slate-800 shadow-md"></div><div class="h-24 flex-1 rounded-xl bg-slate-800 shadow-2xl"></div></div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">ring-<span class="text-brand-500"> focus-visible</span></h2><p class="mb-3 text-lg text-slate-400">Anel de foco acessível para teclado.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">link · foco</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm"><span class="text-brand-400">focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-md px-1</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">hover:<span class="text-brand-500"> &amp; active:</span></h2><p class="mb-3 text-lg text-slate-400">Prefixos de estado em botões e cartões.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">botão</span></div>
+        <pre class="max-h-[380px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">button</span> <span class="text-amber-300">type</span>=<span class="text-brand-400">"submit"</span>
+        <span class="text-amber-300">class</span>=<span class="text-brand-400">"rounded-xl bg-slate-950 px-8 py-3 font-semibold text-white transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">transition-<span class="text-brand-500"></span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">suavidade</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">transition-colors duration-200</span>
+    <span class="text-brand-400">transition-transform duration-150</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">duration <span class="text-brand-500">&amp; easing</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">duration-300 ease-out</code> em botões e cards.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">group/<span class="text-brand-500"> group-hover</span></h2><p class="text-lg text-slate-400">Pinte ícone quando o card inteiro recebe hover: <code class="font-mono text-sky-300">group</code> no pai e <code class="font-mono text-sky-300">group-hover:text-brand-400</code> no filho.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Botões</h2>
+        <p class="max-w-xl text-xl text-slate-400">Variantes</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Primário <span class="text-brand-500">secundário ghost</span></h2><div class="flex flex-wrap gap-4">
+        <span class="rounded-xl bg-brand-500 px-5 py-2.5 font-semibold text-slate-950">Primário</span>
+        <span class="rounded-xl border border-slate-600 px-5 py-2.5 font-semibold text-slate-200">Secundário</span>
+        <span class="rounded-xl px-5 py-2.5 font-semibold text-brand-400 underline-offset-4 hover:underline">Ghost</span>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Estados <span class="text-brand-500">disabled</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">disabled:opacity-50 disabled:pointer-events-none</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Tamanho <span class="text-brand-500">sm md lg</span></h2><p class="text-lg text-slate-400">Padronize <code class="font-mono text-sky-300">text-sm px-4 py-2</code> vs <code class="font-mono text-sky-300">text-base px-6 py-3</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Cards</h2>
+        <p class="max-w-xl text-xl text-slate-400">Feature grid</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Font Awesome · <span class="text-brand-500">import no projeto</span></h2><p class="mb-3 text-lg text-slate-400">Os ícones dos cards são classes <code class="font-mono text-sky-300">fa-solid …</code>; o CSS vem deste <code class="font-mono text-sky-300">link</code> no <code class="font-mono text-sky-300">&lt;head&gt;</code> (igual aos checkpoints).</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">CDN</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">link</span> <span class="text-amber-300">rel</span>=<span class="text-brand-400">"stylesheet"</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"</span>&gt;
+
+&lt;<span class="text-pink-400">i</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"fa-solid fa-bolt text-xl"</span> <span class="text-amber-300">aria-hidden</span>=<span class="text-brand-400">"true"</span>&gt;&lt;/<span class="text-pink-400">i</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Card <span class="text-brand-500">base</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">classes</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">rounded-2xl border border-slate-800 bg-slate-900/80 p-6 hover:border-slate-600</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Ícone <span class="text-brand-500">título texto</span></h2><p class="mb-3 text-lg text-slate-400">Anatomia do card da landing.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">article</span></div>
+        <pre class="max-h-[380px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">article</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-slate-600 hover:shadow-xl"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"</span>&gt;
+    &lt;<span class="text-pink-400">i</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"fa-solid fa-bolt text-xl"</span> <span class="text-amber-300">aria-hidden</span>=<span class="text-brand-400">"true"</span>&gt;&lt;/<span class="text-pink-400">i</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;<span class="text-pink-400">h3</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg font-semibold text-white"</span>&gt;Utility-first&lt;/<span class="text-pink-400">h3</span>&gt;
+  &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-2 text-slate-400"</span>&gt;Faça iterações no layout sem ficar alternando entre arquivos CSS o tempo todo.&lt;/<span class="text-pink-400">p</span>&gt;
+&lt;/<span class="text-pink-400">article</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Grid <span class="text-brand-500">de features</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">layout</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">grid gap-6 sm:grid-cols-2 lg:grid-cols-3</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Badge <span class="text-brand-500">opcional</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Mídia</h2>
+        <p class="max-w-xl text-xl text-slate-400">Imagens</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">object-<span class="text-brand-500">cover contain</span></h2><p class="text-lg text-slate-400">Imagens responsivas: <code class="font-mono text-sky-300">w-full h-full object-cover</code> dentro de contêiner com altura fixa ou aspect ratio.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">overflow-<span class="text-brand-500">hidden rounded</span></h2><p class="text-lg text-slate-400">Combine <code class="font-mono text-sky-300">overflow-hidden rounded-2xl</code> para cantos limpos em thumbnails.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Picture <span class="text-brand-500">srcset</span></h2><p class="text-lg text-slate-400">Tailwind não substitui <code class="font-mono text-sky-300">srcset</code> — use quando precisar performance real.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Formulários</h2>
+        <p class="max-w-xl text-xl text-slate-400">Inputs</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Input <span class="text-brand-500">estilizado</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">campo</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Label <span class="text-brand-500">acessível</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">block text-sm font-medium text-slate-300 mb-1</code> associado ao input via <code class="font-mono text-sky-300">for</code>/<code class="font-mono text-sky-300">id</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Erro <span class="text-brand-500">validação</span></h2><p class="text-lg text-slate-400">Mensagem em <code class="font-mono text-sky-300">text-red-400 text-sm mt-1</code>; borda <code class="font-mono text-sky-300">border-red-500</code> opcional.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">CTA</h2>
+        <p class="max-w-xl text-xl text-slate-400">Bloco de conversão</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Seção <span class="text-brand-500">destaque</span></h2><p class="text-lg text-slate-400">Fundo contrastante <code class="font-mono text-sky-300">bg-gradient-to-r from-brand-600 to-emerald-600</code> ou borda forte.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Dupla <span class="text-brand-500">ação</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">flex flex-wrap gap-4</code> com primário + ghost para usuários indecisos.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Footer</h2>
+        <p class="max-w-xl text-xl text-slate-400">Encerramento</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Colunas <span class="text-brand-500">footer</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">grid</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">grid gap-10 border-t border-slate-800 pt-12 md:grid-cols-4</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Links <span class="text-brand-500">secundários</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">text-slate-400 hover:text-white text-sm</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Copyright <span class="text-brand-500"></span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">text-xs text-slate-500</code> para linha legal.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Microinterações</h2>
+        <p class="max-w-xl text-xl text-slate-400">Polimento</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">translate-<span class="text-brand-500">y</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">hover:-translate-y-0.5</code> em cards — combinar com <code class="font-mono text-sky-300">transition-transform</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">opacity-<span class="text-brand-500"></span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">opacity-80 hover:opacity-100</code> em logos ou ícones.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">outline-none <span class="text-brand-500">cuidado</span></h2><p class="text-lg text-slate-400">Só remova outline se substituir por <code class="font-mono text-sky-300">focus-visible:ring-*</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Checkpoint <span class="text-brand-500">Módulo 3</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li><i class="fa-solid fa-circle-check text-brand-500"></i> Grade de cards + hover.</li>
+        <li><i class="fa-solid fa-circle-check text-brand-500"></i> Landing completa (features, CTA, footer) · parte 3.</li>
+        <li><i class="fa-solid fa-circle-check text-brand-500"></i> Foco visível em links e botões.</li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Anti-<span class="text-brand-500">padrões</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li>Onze sombras diferentes na mesma página.</li>
+        <li>Hover só em cor sem mudança de cursor (<code class="font-mono text-sky-300">cursor-pointer</code> onde for clicável).</li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Design <span class="text-brand-500">tokens</span></h2><p class="text-lg text-slate-400">Repita os mesmos raios (<code class="font-mono text-sky-300">rounded-xl</code>), espaços (<code class="font-mono text-sky-300">gap-6</code>) e cores — parece sistema, não prototipo.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Lista <span class="text-brand-500">com ícones</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">flex gap-3</code> por item + <code class="font-mono text-sky-300">text-brand-500</code> no ícone Font Awesome.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Divider <span class="text-brand-500">vertical</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">hidden md:block h-6 w-px bg-slate-700</code> entre links da nav.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Truncate <span class="text-brand-500"></span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">truncate</code> ou <code class="font-mono text-sky-300">line-clamp-2</code> para títulos longos em cards.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Seleção <span class="text-brand-500">texto</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">selection:bg-brand-500/30</code> — detalhe que impressiona.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Dark <span class="text-brand-500">mode preview</span></h2><p class="text-lg text-slate-400">Nossa landing já é escura; em temas claros use <code class="font-mono text-sky-300">dark:</code> prefix com classe no <code class="font-mono text-sky-300">html</code> (projeto futuro).</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Projeto</h2>
+        <p class="max-w-xl text-xl text-slate-400">Parte 3 de 3 · cards, formulário e footer · checkpoints em <code class="font-mono text-base text-sky-400">exemplos/preview/</code></p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">1/4</span> — <span class="text-white">Section features</span></h2><p class="mb-3 text-lg text-slate-400">Título centrado + grid de cards logo abaixo da faixa de logos.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">#features</span></div>
+        <pre class="max-h-[420px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">section</span> <span class="text-amber-300">id</span>=<span class="text-brand-400">"features"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"border-b border-slate-800 bg-slate-900/40 py-20 sm:py-24"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"</span>&gt;
+    &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto max-w-2xl text-center"</span>&gt;
+      &lt;<span class="text-pink-400">h2</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-3xl font-bold tracking-tight text-white sm:text-4xl"</span>&gt;Tudo o que você precisa para shippar&lt;/<span class="text-pink-400">h2</span>&gt;
+      &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg text-slate-400"</span>&gt;Grid responsivo, sombras e hover coerentes com o que vimos nos slides.&lt;/<span class="text-pink-400">p</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+    &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"</span>&gt;
+      &lt;<span class="text-pink-400">article</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-slate-600 hover:shadow-xl hover:shadow-brand-500/5"</span>&gt;
+        &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"</span>&gt;&lt;<span class="text-pink-400">i</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"fa-solid fa-bolt text-xl"</span> <span class="text-amber-300">aria-hidden</span>=<span class="text-brand-400">"true"</span>&gt;&lt;/<span class="text-pink-400">i</span>&gt;&lt;/<span class="text-pink-400">div</span>&gt;
+        &lt;<span class="text-pink-400">h3</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg font-semibold text-white"</span>&gt;Utility-first&lt;/<span class="text-pink-400">h3</span>&gt;
+        &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-2 text-slate-400"</span>&gt;Faça iterações no layout sem ficar alternando entre arquivos CSS o tempo todo.&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;/<span class="text-pink-400">article</span>&gt;
+      &lt;<span class="text-pink-400">article</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-slate-600 hover:shadow-xl hover:shadow-brand-500/5"</span>&gt;
+        &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"</span>&gt;&lt;<span class="text-pink-400">i</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"fa-solid fa-mobile-screen text-xl"</span> <span class="text-amber-300">aria-hidden</span>=<span class="text-brand-400">"true"</span>&gt;&lt;/<span class="text-pink-400">i</span>&gt;&lt;/<span class="text-pink-400">div</span>&gt;
+        &lt;<span class="text-pink-400">h3</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg font-semibold text-white"</span>&gt;Mobile-first&lt;/<span class="text-pink-400">h3</span>&gt;
+        &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-2 text-slate-400"</span>&gt;Breakpoints claros para alinhar layout ao que você planejou.&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;/<span class="text-pink-400">article</span>&gt;
+      &lt;<span class="text-pink-400">article</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-slate-600 hover:shadow-xl hover:shadow-brand-500/5 sm:col-span-2 lg:col-span-1"</span>&gt;
+        &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"</span>&gt;&lt;<span class="text-pink-400">i</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"fa-solid fa-palette text-xl"</span> <span class="text-amber-300">aria-hidden</span>=<span class="text-brand-400">"true"</span>&gt;&lt;/<span class="text-pink-400">i</span>&gt;&lt;/<span class="text-pink-400">div</span>&gt;
+        &lt;<span class="text-pink-400">h3</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg font-semibold text-white"</span>&gt;Consistência visual&lt;/<span class="text-pink-400">h3</span>&gt;
+        &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-2 text-slate-400"</span>&gt;Espaçamentos e tipo viram classes repetíveis.&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;/<span class="text-pink-400">article</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+&lt;/<span class="text-pink-400">section</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">2/4</span> — <span class="text-white">Card no grid</span></h2><p class="mb-3 text-lg text-slate-400">Repita o bloco para cada feature; o terceiro pode usar <code class="font-mono text-sky-300">sm:col-span-2 lg:col-span-1</code>.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">article</span></div>
+        <pre class="max-h-[380px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">article</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-slate-600 hover:shadow-xl hover:shadow-brand-500/5"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"</span>&gt;
+    &lt;<span class="text-pink-400">i</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"fa-solid fa-bolt text-xl"</span> <span class="text-amber-300">aria-hidden</span>=<span class="text-brand-400">"true"</span>&gt;&lt;/<span class="text-pink-400">i</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;<span class="text-pink-400">h3</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg font-semibold text-white"</span>&gt;Utility-first&lt;/<span class="text-pink-400">h3</span>&gt;
+  &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-2 text-slate-400"</span>&gt;Faça iterações no layout sem ficar alternando entre arquivos CSS o tempo todo.&lt;/<span class="text-pink-400">p</span>&gt;
+&lt;/<span class="text-pink-400">article</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">3/4</span> — <span class="text-white">CTA + formulário</span></h2><p class="mb-3 text-lg text-slate-400">Gradiente vivo, formulário empilhado no mobile e linha no <code class="font-mono text-sky-300">sm:</code>.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">#cta</span></div>
+        <pre class="max-h-[440px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">section</span> <span class="text-amber-300">id</span>=<span class="text-brand-400">"cta"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"py-20 sm:py-24"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"</span>&gt;
+    &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-emerald-700 p-8 shadow-2xl sm:p-12 md:p-14"</span>&gt;
+      &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto max-w-2xl text-center"</span>&gt;
+        &lt;<span class="text-pink-400">h2</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-3xl font-extrabold text-white sm:text-4xl"</span>&gt;Receba o outline do curso&lt;/<span class="text-pink-400">h2</span>&gt;
+        &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-lg text-emerald-100/90"</span>&gt;Um campo de email estilizado como nos slides — sem backend, só front.&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;/<span class="text-pink-400">div</span>&gt;
+      &lt;<span class="text-pink-400">form</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto mt-10 flex max-w-md flex-col gap-3 sm:mx-auto sm:flex-row sm:items-end"</span> <span class="text-amber-300">action</span>=<span class="text-brand-400">"#"</span> <span class="text-amber-300">method</span>=<span class="text-brand-400">"post"</span>&gt;
+        &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex-1 text-left"</span>&gt;
+          &lt;<span class="text-pink-400">label</span> <span class="text-amber-300">for</span>=<span class="text-brand-400">"email"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mb-1 block text-sm font-medium text-emerald-50"</span>&gt;Email&lt;/<span class="text-pink-400">label</span>&gt;
+          &lt;<span class="text-pink-400">input</span> <span class="text-amber-300">id</span>=<span class="text-brand-400">"email"</span> <span class="text-amber-300">name</span>=<span class="text-brand-400">"email"</span> <span class="text-amber-300">type</span>=<span class="text-brand-400">"email"</span> <span class="text-amber-300">autocomplete</span>=<span class="text-brand-400">"email"</span> <span class="text-amber-300">placeholder</span>=<span class="text-brand-400">"voce@exemplo.com"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-emerald-200/50 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/40"</span> /&gt;
+        &lt;/<span class="text-pink-400">div</span>&gt;
+        &lt;<span class="text-pink-400">button</span> <span class="text-amber-300">type</span>=<span class="text-brand-400">"submit"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"rounded-xl bg-slate-950 px-8 py-3 font-semibold text-white transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:shrink-0"</span>&gt;Quero receber&lt;/<span class="text-pink-400">button</span>&gt;
+      &lt;/<span class="text-pink-400">form</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+&lt;/<span class="text-pink-400">section</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">4/4</span> — <span class="text-white">Footer</span></h2><p class="mb-3 text-lg text-slate-400">Grid com colunas largas para marca + links.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">#footer</span></div>
+        <pre class="max-h-[400px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">footer</span> <span class="text-amber-300">id</span>=<span class="text-brand-400">"footer"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"border-t border-slate-800 bg-slate-950 py-12"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-4 lg:px-8"</span>&gt;
+    &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"md:col-span-2"</span>&gt;
+      &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-lg font-bold text-white"</span>&gt;Fluxo&lt;<span class="text-pink-400">span</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-brand-500"</span>&gt;Lab&lt;/<span class="text-pink-400">span</span>&gt;&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-3 max-w-sm text-sm text-slate-400"</span>&gt;Landing de exemplo para o minicurso Tailwind — comente por módulo no código fonte.&lt;/<span class="text-pink-400">p</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+    &lt;<span class="text-pink-400">div</span>&gt;
+      &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-xs font-semibold uppercase tracking-wider text-slate-500"</span>&gt;Curso&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;<span class="text-pink-400">ul</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 space-y-2 text-sm text-slate-400"</span>&gt;
+        &lt;<span class="text-pink-400">li</span>&gt;&lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"modulo-1-intro-setup.html"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"rounded hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"</span>&gt;Slides Módulo 1&lt;/<span class="text-pink-400">a</span>&gt;&lt;/<span class="text-pink-400">li</span>&gt;
+        &lt;<span class="text-pink-400">li</span>&gt;&lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"modulo-2-layout-responsivo.html"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"</span>&gt;Slides Módulo 2&lt;/<span class="text-pink-400">a</span>&gt;&lt;/<span class="text-pink-400">li</span>&gt;
+        &lt;<span class="text-pink-400">li</span>&gt;&lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"modulo-3-componentes-estados.html"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"</span>&gt;Slides Módulo 3&lt;/<span class="text-pink-400">a</span>&gt;&lt;/<span class="text-pink-400">li</span>&gt;
+      &lt;/<span class="text-pink-400">ul</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+    &lt;<span class="text-pink-400">div</span>&gt;
+      &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-xs font-semibold uppercase tracking-wider text-slate-500"</span>&gt;Base&lt;/<span class="text-pink-400">p</span>&gt;
+      &lt;<span class="text-pink-400">ul</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 space-y-2 text-sm text-slate-400"</span>&gt;
+        &lt;<span class="text-pink-400">li</span>&gt;&lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"https://gabriell-braga.github.io/Minicursos-Modulo-1---HTML-CSS-JS/index.html#slide-1"</span> <span class="text-amber-300">target</span>=<span class="text-brand-400">"_blank"</span> <span class="text-amber-300">rel</span>=<span class="text-brand-400">"noopener noreferrer"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"</span>&gt;Curso HTML&lt;/<span class="text-pink-400">a</span>&gt;&lt;/<span class="text-pink-400">li</span>&gt;
+      &lt;/<span class="text-pink-400">ul</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto mt-12 max-w-6xl px-4 text-center text-xs text-slate-600 sm:px-6 lg:px-8"</span>&gt;© 2026 Minicurso Tailwind — uso educacional.&lt;/<span class="text-pink-400">p</span>&gt;
+&lt;/<span class="text-pink-400">footer</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full min-h-0 flex-grow flex-col justify-center"><h2 class="slide-title mb-5 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Ao terminar <span class="text-brand-500">o Módulo 3</span></h2><p class="mb-5 max-w-3xl text-base text-slate-400 md:text-lg">A página está completa: seção <code class="font-mono text-sky-300">#features</code> em grid de cards com hover, bloco <code class="font-mono text-sky-300">#cta</code> com formulário responsivo e <code class="font-mono text-sky-300">footer</code> multicoluna.</p><div class="grid w-full grid-cols-1 gap-6 lg:grid-cols-2"><div class="rounded-xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-950 p-6 ring-1 ring-slate-800"><p class="text-xs font-semibold uppercase tracking-wider text-brand-500">Página inteira</p><div class="mt-4 space-y-2 font-mono text-[11px] leading-relaxed text-slate-400 sm:text-xs"><div class="rounded border border-slate-600 px-2 py-1.5">HEADER · HERO · LOGOS</div><div class="rounded border border-brand-500/40 bg-brand-500/5 px-2 py-2 text-brand-100">FEATURES · grid cards + ícones FA</div><div class="rounded border border-emerald-900/60 bg-emerald-950/30 px-2 py-2 text-emerald-200">CTA · gradiente + email + botão</div><div class="rounded border border-slate-600 px-2 py-1.5">FOOTER · links + ©</div></div></div><div class="rounded-xl border border-dashed border-slate-600 bg-slate-950/60 p-6"><p class="text-sm font-semibold text-white">Checklist rápido</p><ul class="mt-3 space-y-2 text-sm text-slate-400"><li><i class="fa-solid fa-check text-brand-500"></i> Font Awesome disponível para ícones nos cards</li><li><i class="fa-solid fa-check text-brand-500"></i> Estados <code class="font-mono text-sky-300">hover:</code> / <code class="font-mono text-sky-300">focus-visible:</code> coerentes</li><li><i class="fa-solid fa-check text-brand-500"></i> Form com labels e inputs acessíveis</li></ul></div></div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full min-h-0 flex-grow flex-col justify-center"><h2 class="slide-title mb-5 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Projeto · <span class="text-brand-500">três checkpoints</span></h2><p class="mb-5 max-w-3xl text-base text-slate-400 md:text-lg">O arquivo final coincide com <strong class="text-white">referência completa</strong>. Os dois primeiros checkpoints servem para revisar versões mais simples ao dar treinamento ou ao debugar.</p><div class="flex w-full flex-col gap-3 sm:max-w-xl"><a href="exemplos/preview/apos-modulo-1.html" target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-4 text-left transition hover:border-slate-600"><span class="text-xs font-bold uppercase tracking-wider text-slate-500">Checkpoint 1</span><span class="mt-1 font-mono text-sm text-sky-300">exemplos/preview/apos-modulo-1.html</span></a><a href="exemplos/preview/apos-modulo-2.html" target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-4 text-left transition hover:border-slate-600"><span class="text-xs font-bold uppercase tracking-wider text-slate-500">Checkpoint 2</span><span class="mt-1 font-mono text-sm text-sky-300">exemplos/preview/apos-modulo-2.html</span></a><a href="exemplos/landing/index.html" target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-brand-500/50 bg-brand-500/10 px-5 py-4 text-left transition hover:border-brand-400 hover:bg-brand-500/15"><span class="text-xs font-bold uppercase tracking-wider text-brand-400">Referência final · meta do curso</span><span class="mt-1 font-mono text-sm text-sky-300">exemplos/landing/index.html</span></a></div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full min-h-0 flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Encerramento <span class="text-brand-500">do minicurso</span></h2><p class="mb-6 text-lg text-slate-400">Continue refinando a landing: deploy, testes e variantes ficam no seu ritmo.</p>
+        <p><a href="exemplos/landing/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-8 py-4 font-bold text-slate-950 hover:bg-brand-400"><i class="fa-solid fa-rocket"></i> Abrir landing final</a></p>
+        <p class="mt-6"><a href="modulo-1-intro-setup.html" class="text-sky-400 underline hover:text-sky-300">Voltar ao Módulo 1</a></p></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

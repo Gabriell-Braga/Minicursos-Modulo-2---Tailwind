@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Módulo 2: Tailwind — Layout responsivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 400: '#4ade80', 500: '#22c55e', 600: '#16a34a' },
+          },
+          fontFamily: {
+            sans: ['Urbanist', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body class="tw-slides bg-slate-950 font-sans antialiased">
+<header class="site-header fixed left-0 right-0 top-0 z-[1001] flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 bg-[#020617] px-5 py-2 font-sans" role="banner">
+  <input type="checkbox" id="site-nav-toggle" class="site-header__toggle">
+  <div class="site-header__bar">
+    <label for="site-nav-toggle" class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-brand-500">
+      <span class="visually-hidden">Abrir ou fechar menu de navegação</span>
+      <i class="fa-solid fa-bars site-header__burger-open" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark site-header__burger-close" aria-hidden="true"></i>
+    </label>
+  </div>
+  <nav class="site-header__panel" id="site-header-panel" aria-label="Navegação do curso Tailwind">
+    <div class="site-header__group flex flex-wrap items-center gap-2">
+      <span class="site-header__label mr-1 text-xs font-bold uppercase tracking-widest text-slate-500">Apresentações</span>
+          <a href="modulo-1-intro-setup.html" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200 " ><i class="fa-solid fa-wind" aria-hidden="true"></i> Módulo 1 · Intro & setup</a>
+          <a href="modulo-2-layout-responsivo.html" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200 pointer-events-none border-brand-500 bg-brand-500/10 text-brand-400" aria-current="page"><i class="fa-solid fa-wind" aria-hidden="true"></i> Módulo 2 · Layout</a>
+          <a href="modulo-3-componentes-estados.html" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200 " ><i class="fa-solid fa-wind" aria-hidden="true"></i> Módulo 3 · Componentes</a>
+    </div>
+    <div class="site-header__group flex flex-wrap items-center gap-2">
+      <span class="site-header__label mr-1 text-xs font-bold uppercase tracking-widest text-slate-500">Projeto · exemplos HTML</span>
+      <a href="exemplos/preview/apos-modulo-1.html" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Após Módulo 1</a>
+      <a href="exemplos/preview/apos-modulo-2.html" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Após Módulo 2</a>
+      <a href="exemplos/landing/index.html" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Landing completa</a>
+    </div>
+    <div class="site-header__group flex flex-wrap items-center gap-2">
+      <span class="site-header__label mr-1 text-xs font-bold uppercase tracking-widest text-slate-500">Links</span>
+      <a href="https://gabriell-braga.github.io/Minicursos-Modulo-1---HTML-CSS-JS/index.html#slide-1" target="_blank" rel="noopener noreferrer" class="site-header__link inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-slate-600 hover:bg-slate-800 hover:text-slate-200"><i class="fa-brands fa-html5" aria-hidden="true"></i> Curso HTML</a>
+    </div>
+  </nav>
+  <label for="site-nav-toggle" class="site-header__backdrop"><span class="visually-hidden">Fechar menu</span></label>
+</header>
+<nav class="slide-controls fixed bottom-0 left-0 right-0 z-[1000] flex min-h-14 items-center justify-center gap-7 border-t border-slate-800 bg-gradient-to-t from-slate-950 via-slate-900 to-slate-950 px-6 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] md:bottom-auto md:top-12 md:border-b md:border-t-0 md:bg-gradient-to-b md:from-slate-950 md:via-slate-900 md:to-slate-950 md:pb-0 md:shadow-[0_8px_24px_rgba(0,0,0,0.35)]" aria-label="Navegação da apresentação">
+  <button type="button" id="prev-slide" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-lg text-brand-500 transition hover:border-brand-500 hover:bg-slate-700 hover:text-brand-400 disabled:cursor-not-allowed disabled:opacity-35" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <span id="slide-counter" class="min-w-[6rem] select-none text-center text-sm font-semibold tracking-widest text-slate-400" aria-live="polite"><span class="current text-brand-400">1</span> / <span id="slide-total">—</span></span>
+  <button type="button" id="next-slide" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-lg text-brand-500 transition hover:border-brand-500 hover:bg-slate-700 hover:text-brand-400 disabled:cursor-not-allowed disabled:opacity-35" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</nav>
+<div class="slides-deck">
+  <div class="slide-container is-active">
+    <div class="slide-fullbleed-bg flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4 text-center" style="background-image:linear-gradient(rgba(2,6,23,0.92),rgba(2,6,23,0.92)),url('https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&amp;fit=crop&amp;w=1920&amp;q=80')">
+        <h1 class="text-5xl font-extrabold uppercase leading-tight text-white sm:text-6xl md:text-7xl">Layout <span class="text-brand-500">responsivo</span></h1>
+        <p class="mt-8 max-w-2xl text-lg font-medium tracking-widest text-slate-400 sm:text-xl">FLEXBOX, GRID E BREAKPOINTS</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Módulo 2</h2>
+        <p class="max-w-xl text-xl text-slate-400">Organizando fluxo e espaço bidimensional</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Ícones · <span class="text-brand-500">Font Awesome</span></h2><p class="mb-3 text-lg text-slate-400">Os checkpoints e a landing carregam o mesmo CSS — útil para alinhar toolbar com <code class="font-mono text-sky-300">flex</code> + <code class="font-mono text-sky-300">fa-solid fa-bars</code> no menu mobile.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">head (trecho)</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">link</span> <span class="text-amber-300">rel</span>=<span class="text-brand-400">"stylesheet"</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"</span>&gt;</pre>
+      </div><p class="mt-4 text-sm text-slate-500">Repasse também o slide dedicado no <strong class="text-slate-400">Módulo 1</strong> e os cards no <strong class="text-slate-400">Módulo 3</strong>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">display:<span class="text-brand-500"> flex</span></h2><p class="mb-4 text-lg text-slate-400"><code class="font-mono text-sky-300">flex</code> ativa flexbox no container; filhos viram itens em linha ou coluna.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">container</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex flex-col gap-4 md:flex-row md:items-center</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">flex-<span class="text-brand-500">direction wrap</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li><code class="font-mono text-sky-300">flex-row</code> / <code class="font-mono text-sky-300">flex-col</code></li>
+        <li><code class="font-mono text-sky-300">flex-wrap</code> quebra linha quando falta espaço.</li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">justify-<span class="text-brand-500">content</span></h2><p class="mb-3 text-lg text-slate-400">Distribuição no <strong class="text-brand-400">eixo principal</strong>: <code class="font-mono text-sky-300">justify-between</code>, <code class="font-mono text-sky-300">justify-center</code>, <code class="font-mono text-sky-300">justify-end</code>.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">toolbar</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex items-center justify-between gap-4</span>
+<span class="text-brand-400">flex flex-wrap justify-center gap-4</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">items-<span class="text-brand-500">align</span></h2><p class="mb-3 text-lg text-slate-400">Alinhamento no <strong class="text-brand-400">eixo transversal</strong>: <code class="font-mono text-sky-300">items-center</code>, <code class="font-mono text-sky-300">items-start</code>, <code class="font-mono text-sky-300">items-stretch</code>.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">hero · linha</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex min-h-[50vh] flex-col items-center justify-center md:flex-row md:items-center</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">gap-<span class="text-brand-500"></span></h2><p class="mb-4 text-lg text-slate-400">Preferido a margens manuais entre irmãos em flex/grid modernos.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">exemplo</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex gap-6</span> ou <span class="text-brand-400">grid gap-8</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">flex-<span class="text-brand-500">1 shrink grow</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">flex-1</code> ocupa espaço restante; útil em barras com logo + menu.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Grid</h2>
+        <p class="max-w-xl text-xl text-slate-400">Layouts bidimensionais</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">grid <span class="text-brand-500">cols</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">layout</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">col-span-<span class="text-brand-500"> row-span</span></h2><p class="text-lg text-slate-400">Mesclar áreas: <code class="font-mono text-sky-300">md:col-span-2</code> para destaques.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Auto-fit <span class="text-brand-500">mental</span></h2><p class="text-lg text-slate-400">Tailwind usa número fixo de colunas; para auto-fit dinâmico avançado existe <code class="font-mono text-sky-300">grid-cols-[repeat(auto-fit,minmax(200px,1fr))]</code> com valor arbitrário.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Breakpoints</h2>
+        <p class="max-w-xl text-xl text-slate-400">Prefixos responsivos</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">sm <span class="text-brand-500">md lg xl</span></h2><table class="w-full text-left text-base text-slate-300 md:text-lg">
+        <thead><tr class="border-b border-slate-600"><th class="p-2 text-brand-500">Prefixo</th><th class="p-2">Significado típico</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800"><td class="p-2 font-mono text-sky-300">sm:</td><td class="p-2">≥640px</td></tr>
+          <tr class="border-b border-slate-800"><td class="p-2 font-mono text-sky-300">md:</td><td class="p-2">≥768px</td></tr>
+          <tr class="border-b border-slate-800"><td class="p-2 font-mono text-sky-300">lg:</td><td class="p-2">≥1024px</td></tr>
+          <tr><td class="p-2 font-mono text-sky-300">xl:</td><td class="p-2">≥1280px</td></tr>
+        </tbody>
+      </table></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Mobile <span class="text-brand-500">first</span></h2><p class="text-lg text-slate-400">Classes sem prefixo valem para todas as larguras; prefixos <strong class="text-brand-400">adicionam ou sobrescrevem</strong> acima do min-width.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Grid <span class="text-brand-500">responsivo</span></h2><p class="mb-3 text-lg text-slate-400">Uma linha no mobile, múltiplas colunas quando sobra largura.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">section</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base">&lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">hidden <span class="text-brand-500">md:flex</span></h2><p class="text-lg text-slate-400">Esconda elementos em faixas específicas: <code class="font-mono text-sky-300">hidden md:flex</code> mostra só desktop.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Ordem <span class="text-brand-500">de itens</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">order-first md:order-last</code> reorganiza sem mudar HTML — use com parcimônia (a11y).</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Navegação</h2>
+        <p class="max-w-xl text-xl text-slate-400">Barra superior</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Header <span class="text-brand-500">flex</span></h2><p class="mb-4 text-lg text-slate-400">Logo à esquerda, links à direita em desktop; empilhar ou drawer em mobile.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">header</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex items-center justify-between gap-4 py-4</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Menu <span class="text-brand-500">simples</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">nav</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base">&lt;<span class="text-pink-400">nav</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"hidden gap-6 md:flex"</span>&gt;
+      &lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"#"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-slate-300 hover:text-white"</span>&gt;Preços&lt;/<span class="text-pink-400">a</span>&gt;
+    &lt;/<span class="text-pink-400">nav</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Botão <span class="text-brand-500">hambúrguer</span></h2><p class="text-lg text-slate-400">Em projetos reais use estado com JS ou padrão acessível; aqui podemos usar <code class="font-mono text-sky-300">md:hidden</code> no ícone.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Áreas <span class="text-brand-500">clicáveis</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li><code class="font-mono text-sky-300">py-3 px-4</code> aumenta alvo no toque.</li>
+        <li>Foco visível: preparação para Módulo 3.</li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Hero</h2>
+        <p class="max-w-xl text-xl text-slate-400">Duas colunas</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Grid <span class="text-brand-500">hero</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">hero</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">grid gap-10 md:grid-cols-2 md:items-center</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Coluna <span class="text-brand-500">imagem</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">rounded-2xl shadow-xl object-cover</code> em <code class="font-mono text-sky-300">&lt;img&gt;</code>; alt descritivo obrigatório.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Alinhamento <span class="text-brand-500">vertical</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">items-center</code> alinha colunas; texto pode usar <code class="font-mono text-sky-300">text-center md:text-left</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Faixa de logos</h2>
+        <p class="max-w-xl text-xl text-slate-400">Prova social leve</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">flex <span class="text-brand-500">flex-wrap justify-center</span></h2><p class="mb-4 text-lg text-slate-400">Logos em escala de cinza com opacidade uniforme.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">logos</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex flex-wrap items-center justify-center gap-x-10 gap-y-6 opacity-60 grayscale</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Tamanho <span class="text-brand-500">consistente</span></h2><p class="text-lg text-slate-400">Limite altura com <code class="font-mono text-sky-300">h-8 w-auto</code> ou <code class="font-mono text-sky-300">max-h-10</code>.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Espaçamento vertical</h2>
+        <p class="max-w-xl text-xl text-slate-400">Seções</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">py-<span class="text-brand-500"> em sections</span></h2><p class="text-lg text-slate-400">Alternar <code class="font-mono text-sky-300">py-16</code> / <code class="font-mono text-sky-300">py-24</code> dá ritmo visual entre blocos.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Fundo <span class="text-brand-500">alternado</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">bg-slate-950</code> vs <code class="font-mono text-sky-300">bg-slate-900/50</code> separa seções; use <code class="font-mono text-sky-300">overflow-x-auto</code> em carrosseis estreitos.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Alinhamento fino</h2>
+        <p class="max-w-xl text-xl text-slate-400">Patterns</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Centrar <span class="text-brand-500">com flex</span></h2><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">truque</span></div>
+        <pre class="max-h-[340px] overflow-auto p-5 text-sm leading-relaxed text-slate-300 md:text-base"><span class="text-brand-400">flex min-h-[40vh] items-center justify-center</span></pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Push <span class="text-brand-500">footer</span></h2><p class="text-lg text-slate-400">Coloque footer ao fim da viewport com <code class="font-mono text-sky-300">min-h-screen flex flex-col</code> no body e <code class="font-mono text-sky-300">mt-auto</code> no footer — landing usa depois.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Aspect <span class="text-brand-500">ratio</span></h2><p class="text-lg text-slate-400"><code class="font-mono text-sky-300">aspect-video</code> mantém proporção de mídia antes do carregamento (CLS).</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Flex &amp; Grid</h2>
+        <p class="max-w-xl text-xl text-slate-400">Do esboço visual ao HTML</p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Mental <span class="text-brand-500">model</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li>Blocos empilhados verticalmente → <code class="font-mono text-sky-300">flex flex-col gap-*</code></li>
+        <li>Linha de itens lado a lado → <code class="font-mono text-sky-300">flex flex-row</code></li>
+        <li>Grade no mockup → <code class="font-mono text-sky-300">grid</code></li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Espaçamentos <span class="text-brand-500">8px grid</span></h2><p class="text-lg text-slate-400">Tailwind spacing usa escala base 4px — comum alinhar ao grid do design.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Checkpoint <span class="text-brand-500">layout</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li><i class="fa-solid fa-circle-check text-brand-500"></i> Nav responsiva (desktop visível, mobile pensado).</li>
+        <li><i class="fa-solid fa-circle-check text-brand-500"></i> Hero em duas colunas no <code class="font-mono text-sky-300">md:</code>.</li>
+        <li><i class="fa-solid fa-circle-check text-brand-500"></i> Parte 2 da landing: hero em grid + imagem + faixa de logos.</li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Erros <span class="text-brand-500">comuns</span></h2><ul class="space-y-3 text-lg text-slate-400 md:text-xl">
+        <li>Esquecer <code class="font-mono text-sky-300">items-*</code> e conteúdo “grudado” no topo.</li>
+        <li>Padding só no body em vez de seções — difícil alternar fundos.</li>
+        <li>Breakpoints inconsistentes com o design.</li>
+      </ul></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Exercício <span class="text-brand-500">rápido</span></h2><p class="text-lg text-slate-400">Faça um wireframe simples (retângulos empilhados ou em linha) apenas com Flex/Grid e gap — sem cores chamativas.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Responsivo <span class="text-brand-500">real</span></h2><p class="text-lg text-slate-400">Teste larguras 320px, 768px, 1280px no DevTools antes de declarar pronto.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Consistência <span class="text-brand-500">e gap</span></h2><p class="text-lg text-slate-400">Mesmo <code class="font-mono text-sky-300">max-w-6xl mx-auto px-4</code> em todas as seções. <code class="font-mono text-sky-300">gap</code> no flex/grid vs <code class="font-mono text-sky-300">space-y</code> em listas.</p></div>
+  </div>
+  <div class="slide-container">
+    <div class="flex w-full flex-grow flex-col items-center justify-center text-center">
+        <hr class="mb-6 h-2 w-36 border-0 bg-brand-500">
+        <h2 class="mb-4 text-5xl font-extrabold uppercase text-brand-500 sm:text-6xl">Projeto</h2>
+        <p class="max-w-xl text-xl text-slate-400">Parte 2 de 3 · hero em grid + logos · consulta <code class="font-mono text-base text-sky-400">exemplos/preview/</code></p>
+      </div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">1/3</span> — <span class="text-white">Hero vira grid</span></h2><p class="mb-3 text-lg text-slate-400">Substitua o wrapper único do Módulo 1 por <code class="font-mono text-sky-300">grid</code> com duas colunas no <code class="font-mono text-sky-300">lg:</code>.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">dentro da section hero</span></div>
+        <pre class="max-h-[380px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-center lg:text-left"</span>&gt;
+    &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-sm font-semibold uppercase tracking-widest text-brand-500"</span>&gt;Minicurso Tailwind&lt;/<span class="text-pink-400">p</span>&gt;
+    &lt;<span class="text-pink-400">h1</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl"</span>&gt;Construa interfaces rápido sem perder semântica.&lt;/<span class="text-pink-400">h1</span>&gt;
+    &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-6 max-w-xl text-lg leading-relaxed text-slate-400"</span>&gt;Utility-first conectado ao HTML que você já aprendeu — esta landing cresce junto com os três módulos.&lt;/<span class="text-pink-400">p</span>&gt;
+    &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mt-10 flex flex-wrap justify-center gap-4 lg:justify-start"</span>&gt;
+      &lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"#cta"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"inline-flex items-center justify-center rounded-full bg-brand-500 px-8 py-3.5 text-base font-semibold text-slate-950 shadow-lg shadow-brand-500/25 transition hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"</span>&gt;Começar agora&lt;/<span class="text-pink-400">a</span>&gt;
+      &lt;<span class="text-pink-400">a</span> <span class="text-amber-300">href</span>=<span class="text-brand-400">"modulo-1-intro-setup.html"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"inline-flex items-center justify-center rounded-full border border-slate-600 px-8 py-3.5 text-base font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"</span>&gt;Ver slides&lt;/<span class="text-pink-400">a</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"overflow-hidden rounded-2xl border border-slate-800 shadow-2xl shadow-black/40"</span>&gt;
+    &lt;<span class="text-pink-400">img</span> <span class="text-amber-300">src</span>=<span class="text-brand-400">"https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=900&amp;q=80"</span> <span class="text-amber-300">alt</span>=<span class="text-brand-400">"Equipa a trabalhar em produto digital"</span> <span class="text-amber-300">width</span>=<span class="text-brand-400">"900"</span> <span class="text-amber-300">height</span>=<span class="text-brand-400">"600"</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"aspect-video h-full w-full object-cover"</span> /&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+&lt;/<span class="text-pink-400">div</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">2/3</span> — <span class="text-white">Coluna imagem</span></h2><p class="mb-3 text-lg text-slate-400"><code class="font-mono text-sky-300">aspect-video</code> fixa proporção antes do carregamento (boa para CLS).</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">img</span></div>
+        <pre class="max-h-[380px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">img</span> <span class="text-amber-300">src</span>=<span class="text-brand-400">"https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=900&amp;q=80"</span>
+     <span class="text-amber-300">alt</span>=<span class="text-brand-400">"Equipa a trabalhar em produto digital"</span>
+     <span class="text-amber-300">width</span>=<span class="text-brand-400">"900"</span> <span class="text-amber-300">height</span>=<span class="text-brand-400">"600"</span>
+     <span class="text-amber-300">class</span>=<span class="text-brand-400">"aspect-video h-full w-full object-cover"</span> /&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full flex-grow flex-col justify-center"><h2 class="slide-title mb-4 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Passo <span class="text-brand-500">3/3</span> — <span class="text-white">Faixa de logos</span></h2><p class="mb-3 text-lg text-slate-400">Nova <code class="font-mono text-sky-300">section</code> logo abaixo do hero, antes das features do Módulo 3.</p><div class="mt-3 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 font-mono shadow-xl">
+        <div class="flex gap-2 border-b border-slate-700 bg-slate-800 px-4 py-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><span class="h-3 w-3 rounded-full bg-yellow-500"></span><span class="h-3 w-3 rounded-full bg-green-500"></span><span class="ml-2 text-xs text-slate-500">logos</span></div>
+        <pre class="max-h-[420px] overflow-auto p-5 text-xs leading-relaxed text-slate-300 md:text-sm">&lt;<span class="text-pink-400">section</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"border-b border-slate-800 bg-slate-950 py-12"</span> <span class="text-amber-300">aria-label</span>=<span class="text-brand-400">"Clientes"</span>&gt;
+  &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"</span>&gt;
+    &lt;<span class="text-pink-400">p</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"mb-8 text-center text-xs font-semibold uppercase tracking-widest text-slate-500"</span>&gt;Confiança de equipes que estudam com você&lt;/<span class="text-pink-400">p</span>&gt;
+    &lt;<span class="text-pink-400">div</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"flex flex-wrap items-center justify-center gap-x-12 gap-y-8 opacity-60 grayscale"</span>&gt;
+      &lt;<span class="text-pink-400">span</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-lg font-bold text-slate-400"</span>&gt;Northwind&lt;/<span class="text-pink-400">span</span>&gt;
+      &lt;<span class="text-pink-400">span</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-lg font-bold text-slate-400"</span>&gt;PixelForge&lt;/<span class="text-pink-400">span</span>&gt;
+      &lt;<span class="text-pink-400">span</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-lg font-bold text-slate-400"</span>&gt;CloudNine&lt;/<span class="text-pink-400">span</span>&gt;
+      &lt;<span class="text-pink-400">span</span> <span class="text-amber-300">class</span>=<span class="text-brand-400">"text-lg font-bold text-slate-400"</span>&gt;StudioRua&lt;/<span class="text-pink-400">span</span>&gt;
+    &lt;/<span class="text-pink-400">div</span>&gt;
+  &lt;/<span class="text-pink-400">div</span>&gt;
+&lt;/<span class="text-pink-400">section</span>&gt;</pre>
+      </div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full min-h-0 flex-grow flex-col justify-center"><h2 class="slide-title mb-5 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Ao terminar <span class="text-brand-500">o Módulo 2</span></h2><p class="mb-5 max-w-3xl text-base text-slate-400 md:text-lg">O hero ocupa duas colunas no <code class="font-mono text-sky-300">lg:</code>, com imagem proporcional e uma nova faixa “social proof” logo abaixo.</p><div class="grid w-full grid-cols-1 gap-6 lg:grid-cols-2"><div class="rounded-xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-950 p-6 ring-1 ring-slate-800"><p class="text-xs font-semibold uppercase tracking-wider text-brand-500">Wireframe mental</p><div class="mt-4 space-y-2 font-mono text-xs text-slate-400"><div class="rounded border border-slate-600 px-3 py-2">HEADER · igual ao M1</div><div class="rounded border border-brand-500/40 bg-brand-500/5 px-3 py-3 text-center text-brand-200">HERO · grid lg: 2col · texto | imagem</div><div class="rounded border border-slate-600 px-3 py-2 text-center text-slate-500">LOGOS · faixa horizontal</div></div></div><div class="rounded-xl border border-dashed border-slate-600 bg-slate-950/60 p-6"><p class="text-sm font-semibold text-white">Checklist rápido</p><ul class="mt-3 space-y-2 text-sm text-slate-400"><li><i class="fa-solid fa-check text-brand-500"></i> Wrapper interior é <code class="font-mono text-sky-300">grid</code> + <code class="font-mono text-sky-300">gap-12</code></li><li><i class="fa-solid fa-check text-brand-500"></i> Imagem com <code class="font-mono text-sky-300">aspect-video object-cover</code></li><li><i class="fa-solid fa-check text-brand-500"></i> Seção logos entre hero e futuras features</li></ul></div></div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full min-h-0 flex-grow flex-col justify-center"><h2 class="slide-title mb-5 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Projeto · <span class="text-brand-500">três checkpoints</span></h2><p class="mb-5 max-w-3xl text-base text-slate-400 md:text-lg">Mesmos três URLs em todos os módulos — assim o aluno não se perde ao alternar entre slides e o navegador.</p><div class="flex w-full flex-col gap-3 sm:max-w-xl"><a href="exemplos/preview/apos-modulo-1.html" target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-4 text-left transition hover:border-slate-600"><span class="text-xs font-bold uppercase tracking-wider text-slate-500">Checkpoint 1 · Módulo 1</span><span class="mt-1 font-mono text-sm text-sky-300">exemplos/preview/apos-modulo-1.html</span></a><a href="exemplos/preview/apos-modulo-2.html" target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-brand-500/50 bg-brand-500/10 px-5 py-4 text-left transition hover:border-brand-400 hover:bg-brand-500/15"><span class="text-xs font-bold uppercase tracking-wider text-brand-400">Checkpoint 2 · és aqui ao terminar este módulo</span><span class="mt-1 font-mono text-sm text-sky-300">exemplos/preview/apos-modulo-2.html</span></a><a href="exemplos/landing/index.html" target="_blank" rel="noopener noreferrer" class="flex flex-col rounded-xl border border-slate-700 bg-slate-950 px-5 py-4 text-left transition hover:border-brand-500/40"><span class="text-xs font-bold uppercase tracking-wider text-slate-400">Referência final</span><span class="mt-1 font-mono text-sm text-sky-300">exemplos/landing/index.html</span></a></div></div>
+  </div>
+  <div class="slide-container">
+    <div class="content-area flex w-full min-h-0 flex-grow flex-col justify-center"><h2 class="slide-title mb-8 w-full border-l-8 border-brand-500 pl-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl md:text-4xl">Próximo <span class="text-brand-500">Módulo 3</span></h2><p class="mb-6 text-lg text-slate-400">Componentes visuais: cards, sombras, hover, formulários e CTA.</p>
+        <a href="modulo-3-componentes-estados.html" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-8 py-4 font-bold text-slate-950 hover:bg-brand-400"><i class="fa-solid fa-arrow-right"></i> Abrir Módulo 3</a></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
